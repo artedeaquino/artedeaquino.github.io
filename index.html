@@ -1156,11 +1156,86 @@
   .garrafa-hero .corpo{padding:42px 48px}
   @media (max-width:900px){.garrafa-hero{grid-template-columns:1fr}.garrafa-hero .foto{height:min(88vw,440px);min-height:0}.garrafa-hero .corpo{padding:32px 26px 38px}}
 </style>
+
+<style>
+  /* ===== fita topo: exposições Brasil e mundo + reservas ===== */
+  #reservas{scroll-margin-top:84px}
+  .fita-topo{background:linear-gradient(90deg,#081711,#0d2b20 55%,#081711);color:var(--creme);border-bottom:1px solid rgba(217,164,65,.65);overflow:hidden;position:relative;display:flex;align-items:stretch}
+  .fita-topo .fita-rotulo{flex:none;z-index:2;display:flex;align-items:center;padding:0 18px;background:var(--gold-bright);color:#241a04;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  .fita-janela{flex:1;min-width:0}
+  .fita-trilho{display:flex;flex-wrap:wrap}
+  .fita-grupo{display:flex;flex-wrap:wrap;align-items:stretch}
+  .fita-item{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;color:var(--creme);text-decoration:none;font-size:14px;border-right:1px solid rgba(242,239,226,.16);min-height:44px}
+  .fita-item:hover{background:rgba(217,164,65,.16)}
+  .fita-item .onde{color:var(--gold-bright);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .fita-item .datas{color:var(--creme-muted);font-weight:700}
+  .fita-item.destaque{background:rgba(217,164,65,.18);font-weight:800;color:var(--gold-bright)}
+  @media (prefers-reduced-motion: reduce){
+    .fita-topo{flex-direction:column}
+    .fita-topo .fita-rotulo{padding:8px 18px}
+  }
+  @media (max-width:900px){
+    #reservas{scroll-margin-top:132px}
+    .fita-topo{flex-direction:column}
+    .fita-topo .fita-rotulo{padding:9px 16px;font-size:11.5px;white-space:normal}
+    .fita-item{padding:10px 16px;font-size:13.5px;flex:1 1 100%;flex-wrap:wrap;row-gap:2px;border-right:0;border-bottom:1px solid rgba(242,239,226,.14)}
+    .fita-item span{min-width:0;overflow-wrap:break-word}
+    nav.links a.nav-territorios{display:none}
+  }
+  /* ===== reservas: hotel, carro, passagem, guias, Airbnb ===== */
+  .reservas{background:linear-gradient(180deg,var(--noite),#0a2018 58%,var(--noite));color:var(--creme);overflow:hidden}
+  .reservas .sec-head p{color:var(--creme-muted)}
+  .reservas .sec-head p strong{color:var(--creme)}
+  .reservas .sec-head h2 em{color:var(--gold-bright)}
+  .reserva-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .reserva-card{background:linear-gradient(170deg,rgba(217,164,65,.10),rgba(242,239,226,.03) 58%);border:1px solid rgba(217,164,65,.5);border-radius:8px;padding:32px 30px 30px;display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease}
+  .reserva-card:hover{transform:translateY(-3px);border-color:var(--gold-bright)}
+  .reserva-card .categoria{color:var(--gold-bright);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+  .reserva-card h3{font-size:36px;margin-top:10px;line-height:1.08}
+  .reserva-card p{color:var(--creme-muted);font-size:15.5px;margin-top:12px;line-height:1.6}
+  .reserva-card p strong{color:var(--creme)}
+  .reserva-card .ir{margin-top:auto;padding-top:24px}
+  .reserva-card .ir a{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:11px 24px;border-radius:999px;background:var(--gold-bright);color:#241a04;font-weight:800;font-size:15px;text-decoration:none}
+  .reserva-card .ir a:hover{background:#eec26a}
+  .reserva-card .ir a.secundario{background:transparent;color:var(--gold-bright);border:1.5px solid rgba(217,164,65,.7)}
+  .reserva-card .ir a.secundario:hover{border-color:var(--gold-bright);color:var(--creme)}
+  .reserva-card .nota-link{color:var(--creme-muted);font-size:13px;margin-top:12px}
+  .parceiro-espaco{margin-top:26px;border:1.5px dashed rgba(217,164,65,.75);border-radius:8px;padding:28px 32px;background:rgba(217,164,65,.06);display:grid;grid-template-columns:1fr auto;gap:18px 36px;align-items:center}
+  .parceiro-espaco h3{font-size:30px;color:var(--gold-bright)}
+  .parceiro-espaco p{color:var(--creme-muted);font-size:15.5px;margin-top:8px;max-width:72ch}
+  .parceiro-espaco p strong{color:var(--creme)}
+  .parceiro-espaco .selo{border:1.5px solid rgba(217,164,65,.7);color:var(--gold-bright);border-radius:999px;padding:9px 20px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;text-align:center}
+  .agenda-reserva{margin-top:52px;border-top:2.5px solid var(--gold-bright);padding-top:34px}
+  .agenda-reserva h3{font-size:clamp(32px,4vw,44px)}
+  .agenda-reserva h3 em{color:var(--gold-bright);font-style:italic;font-weight:500}
+  .agenda-lista{list-style:none;margin:26px 0 0;padding:0}
+  .agenda-lista li{display:grid;grid-template-columns:210px 1fr auto;gap:14px 30px;align-items:center;padding:20px 2px;border-bottom:1px solid rgba(242,239,226,.18)}
+  .agenda-lista .quando{color:var(--gold-bright);font-weight:800;font-size:14px;letter-spacing:.04em}
+  .agenda-lista .o-que{font-size:17px}
+  .agenda-lista .o-que strong{font-family:"Cormorant Garamond",serif;font-size:25px;font-weight:600}
+  .agenda-lista .o-que span{color:var(--creme-muted);display:block;font-size:14.5px;margin-top:2px}
+  .agenda-lista a{color:var(--gold-bright);font-weight:800;text-decoration:none;white-space:nowrap;padding:10px 4px}
+  .agenda-lista a:hover{text-decoration:underline}
+  @media (max-width:1020px){.reserva-grade{grid-template-columns:1fr 1fr}}
+  @media (max-width:900px){
+    .parceiro-espaco{grid-template-columns:1fr;padding:26px 24px}
+    .parceiro-espaco .selo{justify-self:start}
+    .agenda-lista li{grid-template-columns:1fr;gap:6px}
+  }
+  @media (max-width:560px){.reserva-grade{grid-template-columns:1fr}}
+</style>
 </head>
 
 <body>
 <div class="rio-progresso" aria-hidden="true"></div>
 <a class="pular" href="#series">Pular para as séries</a>
+
+
+<!-- Fita topo: exposições no Brasil e no mundo, com datas conferidas em 21/12/2026 nas fontes oficiais citadas na seção Reservas. Atualizar datas aqui e na agenda da seção #reservas. -->
+<div class="fita-topo" aria-label="Exposições no Brasil e no mundo, com datas">
+  <span class="fita-rotulo">Exposições · Brasil e mundo</span>
+  <div class="fita-janela"><div class="fita-trilho"><div class="fita-grupo"><a class="fita-item" href="#territorios"><span class="onde">Belém · PA</span><span>Montanha e vale — Tomie Ohtake e Alice Shintani</span><span class="datas">08/12/2026 a 28/03/2027 · gratuita</span></a><a class="fita-item" href="#territorios"><span class="onde">Belém · PA</span><span>Arte Pará 2026 — Museu do Estado do Pará</span><span class="datas">até 30/01/2027 · gratuita</span></a><a class="fita-item" href="#reservas"><span class="onde">São Paulo · SP</span><span>Van Gogh delirante — MASP</span><span class="datas">02/07 a 03/10/2027</span></a><a class="fita-item" href="#reservas"><span class="onde">São Paulo · SP</span><span>37ª Bienal de São Paulo — Febre</span><span class="datas">prevista set/2027 a jan/2028</span></a><a class="fita-item" href="#reservas"><span class="onde">Veneza · Itália</span><span>Bienal de Arquitetura — Pavilhão do Brasil</span><span class="datas">08/05 a 21/11/2027</span></a><a class="fita-item" href="#reservas"><span class="onde">Kassel · Alemanha</span><span>documenta 16</span><span class="datas">12/06 a 19/09/2027</span></a><a class="fita-item destaque" href="#reservas">Reservas: hotel · carro · passagem · guias · Airbnb →</a></div></div></div>
+</div>
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -1170,8 +1245,9 @@
       <a href="#series">Obras</a>
       <a class="nav-colecoes" href="#colecoes">Coleções</a>
       <a href="#circulo">Círculo</a>
-      <a href="#territorios">Territórios</a>
+      <a class="nav-territorios" href="#territorios">Territórios</a>
       <a href="#esoterismo">Viagens</a>
+      <a href="#reservas">Reservas</a>
       <a class="nav-galeria" href="#galeria">Galeria</a>
       <a href="#encomendas">Comprar</a>
       <a class="nav-cta" href="https://www.instagram.com/artedeaquino/" target="_blank" rel="noopener">@artedeaquino</a>
@@ -1263,8 +1339,9 @@
       <a href="#circulo"><span class="n">4</span>Círculo</a>
       <a href="#territorios"><span class="n">5</span>Territórios · Belém e mundo</a>
       <a href="#esoterismo"><span class="n">6</span>Viagens esotéricas</a>
-      <a href="#galeria"><span class="n">7</span>Galeria de amigos</a>
-      <a href="#encomendas"><span class="n">8</span>Comprar e apoiar</a>
+      <a class="nova" href="#reservas"><span class="n">7</span>Reservas · hotel, carro, passagem, guias</a>
+      <a href="#galeria"><span class="n">8</span>Galeria de amigos</a>
+      <a href="#encomendas"><span class="n">9</span>Comprar e apoiar</a>
     </div>
   </nav>
 
@@ -2009,6 +2086,117 @@
     </div>
   </section>
 
+
+  <!-- RESERVAS / AFILIADO: hoje todos os hrefs são os sites oficiais, sem código de afiliado.
+       Quando a Janaína fornecer o ID/link de parceiro aprovado (CVC, Airbnb, Decolar, Booking etc.),
+       trocar o href do card correspondente pelo link de parceiro, acrescentar rel="sponsored noopener"
+       e atualizar o selo em .parceiro-espaco para "Link parceiro · comissão sem custo extra".
+       Nunca inventar ID, código ou link de afiliado. -->
+  <section class="reservas" id="reservas" aria-labelledby="reservas-titulo">
+    <div class="wrap">
+      <div class="sec-head revela">
+        <p class="serie-num">Reservas · viagem da arte</p>
+        <h2 id="reservas-titulo">Hotel, carro, passagem e guias, <em>nos canais oficiais</em></h2>
+        <p>Vai ver exposição em Belém, São Paulo, Veneza ou Kassel? <strong>Reserve aqui, direto no site oficial de cada empresa</strong> — hospedagem, Airbnb, passagem, carro e passeio com guia, sem intermediário inventado.</p>
+      </div>
+
+      <div class="reserva-grade">
+        <article class="reserva-card revela">
+          <p class="categoria">Airbnb · hospedagem</p>
+          <h3>Airbnb em Belém</h3>
+          <p>Casas, apartamentos e quartos em <strong>Belém e no mundo</strong>, direto com o anfitrião. Bom para ficar perto da Cidade Velha, de Nazaré ou do Porto Futuro.</p>
+          <p class="ir"><a href="https://www.airbnb.com.br/belem-brazil/stays/hotels" target="_blank" rel="noopener" data-afiliado="airbnb">Reservar no Airbnb oficial ↗</a></p>
+          <p class="nota-link">Link oficial do Airbnb · sem código de parceiro por enquanto</p>
+        </article>
+
+        <article class="reserva-card revela">
+          <p class="categoria">Hotel + passagem · pacotes</p>
+          <h3>CVC</h3>
+          <p>Pacotes com <strong>passagem aérea + hotel</strong>, hospedagem avulsa e cotação personalizada para viagens no Brasil e fora dele.</p>
+          <p class="ir"><a href="https://www.cvc.com.br/pacotes-de-viagem" target="_blank" rel="noopener" data-afiliado="cvc">Ver pacotes na CVC oficial ↗</a></p>
+          <p class="ir" style="padding-top:12px"><a class="secundario" href="https://www.cvc.com.br/dicas-de-viagem/cotacao/" target="_blank" rel="noopener" data-afiliado="cvc-cotacao">Pedir cotação na CVC</a></p>
+          <p class="nota-link">Links oficiais da CVC · sem código de parceiro por enquanto</p>
+        </article>
+
+        <article class="reserva-card revela">
+          <p class="categoria">Passagens · hotéis · carros</p>
+          <h3>Decolar</h3>
+          <p><strong>Passagens aéreas, hospedagens, pacotes voo + hotel e aluguel de carros</strong> num lugar só, para comparar datas e preços.</p>
+          <p class="ir"><a href="https://www.decolar.com/ofertas-viagens/destino-do-dia?highlight=RIO" target="_blank" rel="noopener" data-afiliado="decolar">Reservar na Decolar oficial ↗</a></p>
+          <p class="nota-link">Link oficial da Decolar · sem código de parceiro por enquanto</p>
+        </article>
+
+        <article class="reserva-card revela">
+          <p class="categoria">Carros · aluguel</p>
+          <h3>Localiza</h3>
+          <p>Aluguel de carro para andar entre museus e cidades, com <strong>retirada em agência ou aeroporto</strong>. Confira CNH, cartão e condições no site oficial.</p>
+          <p class="ir"><a href="https://www.localiza.com/brasil/pt-br/como-alugar-um-carro/tudo-que-voce-precisa-saber" target="_blank" rel="noopener" data-afiliado="localiza">Alugar carro na Localiza oficial ↗</a></p>
+          <p class="nota-link">Link oficial da Localiza · sem código de parceiro por enquanto</p>
+        </article>
+
+        <article class="reserva-card revela">
+          <p class="categoria">Guias · passeios</p>
+          <h3>Guias em Belém</h3>
+          <p>Passeios com guia pelo <strong>Ver-o-Peso, Ilha do Combu, Icoaraci e Ilha de Marajó</strong> — o território da obra, contado por quem conhece.</p>
+          <p class="ir"><a href="https://www.getyourguide.com/pt-br/belem-brasil-l32400/" target="_blank" rel="noopener" data-afiliado="getyourguide">Ver guias no GetYourGuide oficial ↗</a></p>
+          <p class="nota-link">Link oficial do GetYourGuide · sem código de parceiro por enquanto</p>
+        </article>
+
+        <article class="reserva-card revela">
+          <p class="categoria">Antes de reservar</p>
+          <h3>Confira a data da exposição</h3>
+          <p>Reserve pela data da mostra, não pelo boato: <strong>confirme período, horário e ingresso no canal oficial</strong> da exposição antes de fechar hotel e passagem.</p>
+          <p class="ir"><a class="secundario" href="#territorios">Ver agenda e mapa de Belém</a></p>
+          <p class="nota-link">Datas desta página conferidas em 21/12/2026</p>
+        </article>
+      </div>
+
+      <div class="parceiro-espaco revela">
+        <div>
+          <h3>Espaço do parceiro Arte de Aquino</h3>
+          <p>Este espaço está reservado para o <strong>link de afiliado da Janaína</strong> — CVC, Airbnb e demais parceiros — assim que o cadastro for aprovado e o ID for fornecido. Até lá, <strong>todos os botões acima levam aos sites oficiais, sem comissão e sem custo escondido</strong>. Quando o link parceiro entrar, ele será identificado aqui, com transparência.</p>
+        </div>
+        <p class="selo">Afiliado · aguardando ID</p>
+      </div>
+
+      <div class="agenda-reserva revela">
+        <h3>Agenda para reservar <em>com data certa</em></h3>
+        <ul class="agenda-lista">
+          <li>
+            <span class="quando">08/12/2026 – 28/03/2027</span>
+            <span class="o-que"><strong>Montanha e vale</strong> · Belém, PA<span>Alice Shintani e Tomie Ohtake, Caixa Cultural Belém · entrada gratuita</span></span>
+            <a href="https://www.institutotomieohtake.org.br/exposicoes/alice-shintani-e-tomie-ohtake-montanha-e-vale-2/" target="_blank" rel="noopener">Fonte oficial ↗</a>
+          </li>
+          <li>
+            <span class="quando">até 30/01/2027</span>
+            <span class="o-que"><strong>Arte Pará 2026</strong> · Belém, PA<span>42ª edição, Museu do Estado do Pará, Cidade Velha · entrada gratuita</span></span>
+            <a href="https://parabelem.com.br/arte-para-2026-belem-descobertas-sensoriais/" target="_blank" rel="noopener">Ver datas ↗</a>
+          </li>
+          <li>
+            <span class="quando">08/05 – 21/11/2027</span>
+            <span class="o-que"><strong>Bienal de Arquitetura de Veneza</strong> · Veneza, Itália<span>Pavilhão do Brasil nos Giardini · pré-abertura 06 e 07/05/2027</span></span>
+            <a href="https://bienal.org.br/curadoria-biennale-architettura-2027/" target="_blank" rel="noopener">Fonte oficial ↗</a>
+          </li>
+          <li>
+            <span class="quando">12/06 – 19/09/2027</span>
+            <span class="o-que"><strong>documenta 16</strong> · Kassel, Alemanha<span>Direção artística de Naomi Beckwith · 100 dias de exposição</span></span>
+            <a href="https://www.documentasixteen.com/news/d-16-takes-shape" target="_blank" rel="noopener">Fonte oficial ↗</a>
+          </li>
+          <li>
+            <span class="quando">02/07 – 03/10/2027</span>
+            <span class="o-que"><strong>Van Gogh delirante</strong> · São Paulo, SP<span>MASP, Avenida Paulista · ciclo Histórias da loucura e do delírio</span></span>
+            <a href="https://blog.artsoul.com.br/o-que-acompanhar-no-circuito-de-artes-visuais-em-2027/" target="_blank" rel="noopener">Ver datas ↗</a>
+          </li>
+          <li>
+            <span class="quando">prevista set/2027 – jan/2028</span>
+            <span class="o-que"><strong>37ª Bienal de São Paulo — Febre</strong> · São Paulo, SP<span>Pavilhão Ciccillo Matarazzo, Parque Ibirapuera · programação pública desde dez/2026</span></span>
+            <a href="https://bienal.org.br/anuncio-37-bienal/" target="_blank" rel="noopener">Fonte oficial ↗</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="galeria" id="galeria" aria-labelledby="galeria-titulo">
     <div class="wrap">
       <div class="sec-head revela">
@@ -2217,6 +2405,7 @@
       <a href="#colecoes">Coleções</a>
       <a href="#circulo">Círculo</a>
       <a href="#territorios">Territórios</a>
+      <a href="#reservas">Reservas</a>
       <a href="#galeria">Galeria</a>
       <a href="#encomendas">Comprar</a>
       <a href="#apoio">Apoio</a>
