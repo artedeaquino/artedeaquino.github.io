@@ -1263,6 +1263,29 @@
     dialog#ampliacao .controles button{flex:1 1 auto}
   }
 </style>
+
+<style>
+  /* ===== fita circulando: giro continuo devagar, pausa no toque ===== */
+  .fita-janela{overflow:hidden;touch-action:pan-y}
+  .fita-trilho{display:flex;flex-wrap:nowrap;width:max-content;will-change:transform;animation:fita-circula var(--fita-duracao,85s) linear infinite}
+  .fita-grupo{display:flex;flex-wrap:nowrap;align-items:stretch;flex:none}
+  .fita-item{flex:0 0 auto;white-space:nowrap;cursor:pointer}
+  .fita-item:focus-visible{outline:2px solid var(--gold-bright);outline-offset:-2px;background:rgba(217,164,65,.22)}
+  .fita-topo:hover .fita-trilho,
+  .fita-topo:focus-within .fita-trilho,
+  .fita-topo:active .fita-trilho,
+  .fita-topo.fita-pausada .fita-trilho{animation-play-state:paused}
+  @keyframes fita-circula{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+  @media (max-width:900px){
+    .fita-janela{overflow:hidden;overflow-x:hidden}
+    .fita-item{flex:0 0 auto;white-space:nowrap}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .fita-janela{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .fita-janela::-webkit-scrollbar{display:none}
+    .fita-grupo[aria-hidden="true"]{display:none}
+  }
+</style>
 </head>
 
 <body>
@@ -1273,7 +1296,7 @@
 <!-- Fita topo: exposições no Brasil e no mundo, com datas conferidas em 21/12/2026 nas fontes oficiais citadas na seção Reservas. Atualizar datas aqui e na agenda da seção #reservas. -->
 <div class="fita-topo" aria-label="Exposições no Brasil e no mundo, com datas">
   <span class="fita-rotulo">Exposições · Brasil e mundo</span>
-  <div class="fita-janela"><div class="fita-trilho"><div class="fita-grupo"><a class="fita-item" href="#territorios"><span class="onde">Belém · PA</span><span>Montanha e vale — Tomie Ohtake e Alice Shintani</span><span class="datas">08/12/2026 a 28/03/2027 · gratuita</span></a><a class="fita-item" href="#territorios"><span class="onde">Belém · PA</span><span>Arte Pará 2026 — Museu do Estado do Pará</span><span class="datas">até 30/01/2027 · gratuita</span></a><a class="fita-item" href="#reservas"><span class="onde">São Paulo · SP</span><span>Van Gogh delirante — MASP</span><span class="datas">02/07 a 03/10/2027</span></a><a class="fita-item" href="#reservas"><span class="onde">São Paulo · SP</span><span>37ª Bienal de São Paulo — Febre</span><span class="datas">prevista set/2027 a jan/2028</span></a><a class="fita-item" href="#reservas"><span class="onde">Veneza · Itália</span><span>Bienal de Arquitetura — Pavilhão do Brasil</span><span class="datas">08/05 a 21/11/2027</span></a><a class="fita-item" href="#reservas"><span class="onde">Kassel · Alemanha</span><span>documenta 16</span><span class="datas">12/06 a 19/09/2027</span></a><a class="fita-item destaque" href="#reservas">Reservas: hotel · carro · passagem · guias · Airbnb →</a></div></div></div>
+  <div class="fita-janela"><div class="fita-trilho"><div class="fita-grupo"><a class="fita-item" href="#territorios"><span class="onde">Belém · PA</span><span>Montanha e vale — Tomie Ohtake e Alice Shintani</span><span class="datas">08/12/2026 a 28/03/2027 · gratuita</span></a><a class="fita-item" href="#territorios"><span class="onde">Belém · PA</span><span>Arte Pará 2026 — Museu do Estado do Pará</span><span class="datas">até 30/01/2027 · gratuita</span></a><a class="fita-item" href="#reservas"><span class="onde">São Paulo · SP</span><span>Van Gogh delirante — MASP</span><span class="datas">02/07 a 03/10/2027</span></a><a class="fita-item" href="#reservas"><span class="onde">São Paulo · SP</span><span>37ª Bienal de São Paulo — Febre</span><span class="datas">prevista set/2027 a jan/2028</span></a><a class="fita-item" href="#reservas"><span class="onde">Veneza · Itália</span><span>Bienal de Arquitetura — Pavilhão do Brasil</span><span class="datas">08/05 a 21/11/2027</span></a><a class="fita-item" href="#reservas"><span class="onde">Kassel · Alemanha</span><span>documenta 16</span><span class="datas">12/06 a 19/09/2027</span></a><a class="fita-item destaque" href="#reservas">Reservas: hotel · carro · passagem · guias · Airbnb →</a></div><div class="fita-grupo" aria-hidden="true"><a tabindex="-1" class="fita-item" href="#territorios"><span class="onde">Belém · PA</span><span>Montanha e vale — Tomie Ohtake e Alice Shintani</span><span class="datas">08/12/2026 a 28/03/2027 · gratuita</span></a><a tabindex="-1" class="fita-item" href="#territorios"><span class="onde">Belém · PA</span><span>Arte Pará 2026 — Museu do Estado do Pará</span><span class="datas">até 30/01/2027 · gratuita</span></a><a tabindex="-1" class="fita-item" href="#reservas"><span class="onde">São Paulo · SP</span><span>Van Gogh delirante — MASP</span><span class="datas">02/07 a 03/10/2027</span></a><a tabindex="-1" class="fita-item" href="#reservas"><span class="onde">São Paulo · SP</span><span>37ª Bienal de São Paulo — Febre</span><span class="datas">prevista set/2027 a jan/2028</span></a><a tabindex="-1" class="fita-item" href="#reservas"><span class="onde">Veneza · Itália</span><span>Bienal de Arquitetura — Pavilhão do Brasil</span><span class="datas">08/05 a 21/11/2027</span></a><a tabindex="-1" class="fita-item" href="#reservas"><span class="onde">Kassel · Alemanha</span><span>documenta 16</span><span class="datas">12/06 a 19/09/2027</span></a><a tabindex="-1" class="fita-item destaque" href="#reservas">Reservas: hotel · carro · passagem · guias · Airbnb →</a></div></div></div></div>
 </div>
 
 <header class="nav">
@@ -2804,6 +2827,48 @@
         play.parentNode.replaceChild(iframe, play);
       });
     }
+  })();
+</script>
+
+<script>
+  /* fita: velocidade lenta e constante; pausa ao tocar, retoma sozinha */
+  (function () {
+    var fita = document.querySelector('.fita-topo');
+    if (!fita) return;
+    var trilho = fita.querySelector('.fita-trilho');
+    var grupo = fita.querySelector('.fita-grupo');
+    if (!trilho || !grupo) return;
+    function ajustarVelocidade() {
+      var largura = grupo.getBoundingClientRect().width;
+      if (largura > 0) {
+        var segundos = Math.min(130, Math.max(45, largura / 36));
+        trilho.style.setProperty('--fita-duracao', segundos.toFixed(1) + 's');
+      }
+    }
+    ajustarVelocidade();
+    window.addEventListener('resize', ajustarVelocidade);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustarVelocidade);
+    if (window.MutationObserver) {
+      var espera = null;
+      new MutationObserver(function () {
+        clearTimeout(espera);
+        espera = setTimeout(ajustarVelocidade, 350);
+      }).observe(grupo, { characterData: true, childList: true, subtree: true });
+    }
+    var retomar = null;
+    function pausar() {
+      clearTimeout(retomar);
+      fita.classList.add('fita-pausada');
+    }
+    function retomarDepois() {
+      clearTimeout(retomar);
+      retomar = setTimeout(function () { fita.classList.remove('fita-pausada'); }, 3500);
+    }
+    fita.addEventListener('pointerdown', pausar, { passive: true });
+    fita.addEventListener('touchstart', pausar, { passive: true });
+    ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach(function (ev) {
+      fita.addEventListener(ev, retomarDepois, { passive: true });
+    });
   })();
 </script>
 </body>
